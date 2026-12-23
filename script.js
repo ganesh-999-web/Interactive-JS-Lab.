@@ -8,7 +8,7 @@ function addToCart(name, price) {
             break;
         }
     }
-    if (found === false) {
+    if (found == false) {
         cart.push({
             name: name,
             price: price,
