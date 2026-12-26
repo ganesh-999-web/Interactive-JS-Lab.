@@ -1,3 +1,4 @@
+const CanteenName = "Rgukt Student Canteen";
 let cart = [];
 const gstRate = 5;
 function addToCart(name, price) {
