@@ -17,6 +17,7 @@
     </header>
     <section class="welcome">
         <p class="small-heading">GOOD FOOD • GOOD MOOD</p>
+        <h1>Welcome to RGUKT Canteen</h1>
         <p>Quick bites and tasty meals for hungry students.</p>
         <a class="menu-link" href="#menu">Explore the menu</a>
     </section>
@@ -34,40 +35,40 @@
                     <h3>Veg Fried Rice</h3>
                     <p>Simple and delicious</p>
                     <div class="food-bottom">
-                        <strong>₹60</strong>
-                        <button onclick="addToCart('Veg Fried Rice', 60)">Add +</button>
+                        <strong>₹80</strong>
+                        <button onclick="addToCart('Veg Fried Rice', 80)">Add +</button>
                     </div>
                 </div>
                 <div class="food-card">
                     <h3>Chicken Biryani</h3>
-                    <p>AllTime favourite</p>
+                    <p>All time favourite</p>
                     <div class="food-bottom">
-                        <strong>₹120</strong>
-                        <button onclick="addToCart('Chicken Biryani', 120)">Add +</button>
+                        <strong>₹150</strong>
+                        <button onclick="addToCart('Chicken Biryani', 150)">Add +</button>
                     </div>
                 </div>
                 <div class="food-card">
                     <h3>Masala Dosa</h3>
-                    <p>Crispy and Soothing</p>
+                    <p>Crispy and tasty</p>
                     <div class="food-bottom">
-                        <strong>₹30</strong>
-                        <button onclick="addToCart('Masala Dosa', 30)">Add +</button>
+                        <strong>₹60</strong>
+                        <button onclick="addToCart('Masala Dosa', 60)">Add +</button>
                     </div>
                 </div>
                 <div class="food-card">
-                    <h3>Gobi Manchuria</h3>
+                    <h3>Sandwich</h3>
                     <p>A quick tasty bite</p>
                     <div class="food-bottom">
                         <strong>₹50</strong>
-                        <button onclick="addToCart('Gobi Manchuria', 50)">Add +</button>
+                        <button onclick="addToCart('Sandwich', 50)">Add +</button>
                     </div>
                 </div>
                 <div class="food-card">
                     <h3>Fresh Juice</h3>
                     <p>Cool and refreshing</p>
                     <div class="food-bottom">
-                        <strong>₹30</strong>
-                        <button onclick="addToCart('Fresh Juice', 30)">Add +</button>
+                        <strong>₹40</strong>
+                        <button onclick="addToCart('Fresh Juice', 40)">Add +</button>
                     </div>
                 </div>
             </div>
@@ -75,15 +76,29 @@
         <section id="cart" class="cart-section">
             <p class="small-heading">YOUR SELECTION</p>
             <h2>Shopping Cart</h2>
+
             <div id="cart-items">
                 <p class="empty-cart">
                     Your cart is empty. Add something tasty!
                 </p>
             </div>
             <div class="bill-row">
-                <span>Total Bill</span>
+                <span>Food Total</span>
                 <strong id="total">₹0</strong>
             </div>
+            <div class="bill-row">
+                <span>Discount (10%)</span>
+                <strong id="discount">₹0</strong>
+            </div>
+            <div class="bill-row">
+                <span>GST (5%)</span>
+                <strong id="gst">₹0</strong>
+            </div>
+            <div class="bill-row final-bill">
+                <span>Final Bill</span>
+                <strong id="finalTotal">₹0</strong>
+            </div>
+            <p id="customer"></p>
             <button class="order-button" onclick="placeOrder()">
                 Place Order
             </button>

@@ -5,62 +5,60 @@
 }
 body {
     font-family: Arial, sans-serif;
-    background: #fff9ef;
-    color: #26382d;
+    background: #f4f2fa;
+    color: #29243b;
 }
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 22px 8%;
-    background: #fffdf8;
-    border-bottom: 1px solid #eee4d5;
+    background: #30234d;
 }
 .logo {
     font-size: 24px;
     font-weight: bold;
-    color: #285b42;
-}
-.logo span {
-    color: #e47b36;
+    color: white;
 }
 nav a {
     text-decoration: none;
-    color: #26382d;
+    color: white;
     margin-left: 25px;
     font-size: 15px;
 }
 nav a:hover {
-    color: #e47b36;
+    color: #ffcf70;
 }
 .welcome {
-    padding: 75px 8%;
-    background: #e7f0df;
+    padding: 65px 8%;
+    background: #e5dcf5;
 }
 .small-heading {
-    color: #e47b36;
+    color: #8055c8;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
     margin-bottom: 12px;
 }
 .welcome h1 {
-    font-size: 42px;
-    line-height: 1.2;
-    color: #285b42;
+    font-size: 38px;
+    color: #30234d;
     margin-bottom: 15px;
 }
 .welcome p:not(.small-heading) {
-    color: #526458;
+    color: #625875;
     margin-bottom: 25px;
 }
 .menu-link {
     display: inline-block;
     text-decoration: none;
-    background: #285b42;
+    background: #8055c8;
     color: white;
     padding: 12px 18px;
-    border-radius: 5px;
+    border-radius: 6px;
+}
+.menu-link:hover {
+    background: #6840a8;
 }
 .menu-section {
     padding: 55px 8%;
@@ -73,10 +71,10 @@ nav a:hover {
 }
 h2 {
     font-size: 28px;
-    color: #285b42;
+    color: #30234d;
 }
-.section-heading > p {
-    color: #7a827a;
+.section-heading>p {
+    color: #777080;
 }
 .food-list {
     display: grid;
@@ -85,15 +83,17 @@ h2 {
 }
 .food-card {
     background: white;
-    border: 1px solid #eee4d5;
-    padding: 22px;
+    border: 1px solid #e4dcef;
+    padding: 25px;
     border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(48, 35, 77, 0.06);
 }
 .food-card h3 {
     margin-bottom: 8px;
+    color: #30234d;
 }
 .food-card p {
-    color: #7a827a;
+    color: #777080;
     font-size: 14px;
     margin-bottom: 20px;
 }
@@ -103,26 +103,27 @@ h2 {
     align-items: center;
 }
 .food-bottom strong {
-    color: #285b42;
+    color: #8055c8;
     font-size: 18px;
 }
 button {
     border: none;
     cursor: pointer;
-    background: #e47b36;
+    background: #ff9b54;
     color: white;
     padding: 10px 15px;
-    border-radius: 5px;
+    border-radius: 6px;
 }
 button:hover {
-    background: #c96527;
+    background: #e47d35;
 }
 .cart-section {
     margin: 0 8% 55px;
     padding: 30px;
-    background: #fffdf8;
-    border: 1px solid #eee4d5;
+    background: white;
+    border: 1px solid #e4dcef;
     border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(48, 35, 77, 0.06);
 }
 .cart-section h2 {
     margin-bottom: 20px;
@@ -132,30 +133,42 @@ button:hover {
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid #eee4d5;
+    border-bottom: 1px solid #e4dcef;
     gap: 12px;
 }
 .empty-cart {
-    color: #7a827a;
+    color: #777080;
     padding: 12px 0;
 }
 .bill-row {
     display: flex;
     justify-content: space-between;
-    margin-top: 20px;
-    font-size: 20px;
+    margin-top: 15px;
+    font-size: 17px;
+}
+.final-bill {
+    padding-top: 15px;
+    border-top: 2px solid #8055c8;
+    font-size: 22px;
+    color: #30234d;
+}
+#customer {
+    margin-top: 15px;
+    color: #8055c8;
+    font-weight: bold;
 }
 .order-button {
     margin-top: 20px;
-    background: #285b42;
+    background: #30234d;
+    padding: 12px 20px;
 }
 .order-button:hover {
-    background: #1d4632;
+    background: #4c3777;
 }
 footer {
     text-align: center;
     padding: 22px;
-    background: #285b42;
+    background: #30234d;
     color: white;
     font-size: 14px;
 }
@@ -164,12 +177,12 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
     .welcome h1 {
-        font-size: 32px;
+        font-size: 30px;
     }
     .section-heading {
         display: block;
     }
-    .section-heading > p {
+    .section-heading>p {
         margin-top: 10px;
     }
 }
@@ -179,6 +192,9 @@ footer {
     }
     header {
         padding: 18px 5%;
+    }
+    .logo {
+        font-size: 19px;
     }
     nav a {
         margin-left: 10px;
