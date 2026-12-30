@@ -1,84 +1,108 @@
-const CanteenName = "Rgukt Student Canteen";
-let cart = [];
-const gstRate = 5;
-function addToCart(name, price) {
-    let found = false;
-    for (let i = 0; i < cart.length; i++) {
-        if (cart[i].name === name) {
-            cart[i].quantity++;
-            found = true;
-            break;
+const CanteenName = "Rgukt student canteen";
+alert("Welcome to Rgukt student canteen");
+let foodItems = [];
+const gst = 5;
+gsap.from("#heading",{
+    opacity: 0,
+    duration:5
+});
+AOS.init();
+function animateBill(amount) {
+    let count = new CountUp.CountUp(
+        "finalTotal",
+        amount,
+        {
+            prefix: "₹",
+            decimals: 2,
+            duration: 1
+        }
+    );
+    count.start();
+}
+let add = document.querySelectorAll(".add");
+for (let i = 0; i < add.length; i++) {
+    add[i].addEventListener("click", function() {
+        let foodName = add[i].getAttribute("data-name");
+        let foodPrice = Number(add[i].getAttribute("data-price"));
+        addFood(foodName, foodPrice);
+    });
+}
+function addFood(name, price) {
+    let check = 0;
+    for (let i = 0; i < foodItems.length; i++) {
+        if (foodItems[i].name == name) {
+            foodItems[i].quantity++;
+            check = 1;
         }
     }
-    if (found == false) {
-        cart.push({
+    if (check == 0) {
+        foodItems.push({
             name: name,
             price: price,
             quantity: 1
         });
     }
-    alert(name + " added to cart!");
-    displayCart();
+    alert(name + " added successfully");
+    showCart();
 }
-function displayCart() {
-    let cartItems = document.getElementById("cart-items");
-    let totalElement = document.getElementById("total");
-    let discountElement = document.getElementById("discount");
-    let gstElement = document.getElementById("gst");
-    let finalElement = document.getElementById("finalTotal");
-    let total = 0;
-    cartItems.innerHTML = "";
-    if (cart.length == 0) {
-        cartItems.innerHTML =
-        '<p class="empty-cart">Your cart is empty. Add something tasty!</p>';
+function showCart() {
+    let output = document.getElementById("cart-items");
+    let totalPrice = 0;
+    output.innerHTML = "";
+    if (foodItems.length == 0) {
+        output.innerHTML = "<p>Your cart is empty.</p>";
     }
-    for (let i = 0; i < cart.length; i++) {
-        let itemTotal = cart[i].price * cart[i].quantity;
-        total = total + itemTotal;
-        cartItems.innerHTML += `
-            <div class="cart-item">
-                <span>${cart[i].name} × ${cart[i].quantity}</span>
-                <span>
-                    ₹${itemTotal}
-                    <button onclick="removeItem(${i})">Remove</button>
-                </span>
-            </div>
-        `;
+    for (let i = 0; i < foodItems.length; i++) {
+        let price = foodItems[i].price * foodItems[i].quantity;
+        totalPrice = totalPrice + price;
+        output.innerHTML +=
+        "<div class='cart-item'>" +
+        "<span>" + foodItems[i].name + " x " +
+        foodItems[i].quantity + "</span>" +
+        "<span>₹" + price +
+        " <button class='remove' data-index='" + i +
+        "'>Remove</button></span></div>";
     }
-    let discount = 0;
-    if (total >= 200) {
-        discount = total * 0.10;
+    let cut = 0;
+    if (totalPrice >= 200) {
+        cut = totalPrice * 10 / 100;
     }
-    let amount = total - discount;
-    let gst = amount * gstRate / 100;
-    let finalBill = amount + gst;
-    totalElement.textContent = "₹" + total.toFixed(2);
-    discountElement.textContent = "₹" + discount.toFixed(2);
-    gstElement.textContent = "₹" + gst.toFixed(2);
-    finalElement.textContent = "₹" + finalBill.toFixed(2);
+    let amount = totalPrice - cut;
+    let tax = amount * gst / 100;
+    let billAmount = amount + tax;
+    document.getElementById("total").innerHTML =
+    "₹" + totalPrice.toFixed(2);
+    document.getElementById("discount").innerHTML =
+    "₹" + cut.toFixed(2);
+    document.getElementById("gst").innerHTML =
+    "₹" + tax.toFixed(2);
+    animateBill(billAmount);
 }
-function removeItem(index) {
-    cart.splice(index, 1);
-    displayCart();
-}
-const calculateDiscount = (amount) => amount * 0.10;
-function placeOrder() {
-    if (cart.length == 0) {
-        alert("Please add food items to your cart first.");
-        return;
+document.getElementById("cart-items").addEventListener("click", function(event) {
+    if (event.target.className == "remove") {
+        let position = Number(event.target.getAttribute("data-index"));
+        foodItems.splice(position, 1);
+        showCart();
     }
-    let answer = confirm("Do you want to place your order?");
-    if (answer == true) {
-        let customerName = prompt("Enter your name:");
-        if (customerName == null || customerName == "") {
-            alert("Please enter your name to place the order.");
-            return;
+});
+document.getElementById("order").addEventListener("click", function() {
+    if (foodItems.length == 0) {
+        alert("Please select food items first.");
+
+    } else {
+        let choice = confirm("Do you want to place the order?");
+        if (choice == true) {
+            let person = prompt("Enter your name:");
+            if (person == null || person.trim() == "") {
+                alert("Please enter your name.");
+
+            } else {
+                document.getElementById("customer").innerHTML =
+                "Customer Name: " + person;
+                alert("Thank you " + person + "! Order placed successfully.");
+                foodItems = [];
+                showCart();
+            }
         }
-        document.getElementById("customer").textContent =
-        "Customer Name: " + customerName;
-        alert("Thank you " + customerName +
-        "! Your order has been placed successfully.");
-        cart = [];
-        displayCart();
     }
-}
+});

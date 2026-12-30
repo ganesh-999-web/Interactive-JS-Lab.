@@ -1,111 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rgukt Student Canteen</title>
+    <title>RGUKT Student Canteen</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.8.0/countUp.umd.js"></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <header>
-        <div class="logo">RGUKT Canteen</div>
+        <h2>RGUKT Student Canteen</h2>
         <nav>
-            <a href="#menu">Food Menu</a>
-            <a href="#cart">My Cart</a>
+            <a href="#menu">Menu</a>
+            <a href="#cart">Cart</a>
         </nav>
     </header>
-    <section class="welcome">
-        <p class="small-heading">GOOD FOOD • GOOD MOOD</p>
-        <h1>Welcome to RGUKT Canteen</h1>
-        <p>Quick bites and tasty meals for hungry students.</p>
-        <a class="menu-link" href="#menu">Explore the menu</a>
-    </section>
     <main>
-        <section id="menu" class="menu-section">
-            <div class="section-heading">
-                <div>
-                    <p class="small-heading">FRESH & TASTY</p>
-                    <h2>Today's Menu</h2>
+        <section class="welcome">
+            <h1 id="heading">Welcome to RGUKT Canteen</h1>
+            <h4>Enjoy your favourite food at our canteen.</h4>
+        </section>
+        <section id="menu">
+            <h2>Available Food Items</h2>
+            <div class="food-list" data-aos="fade-up">
+                <div class="food">
+                    <h3>Punugulu</h3>
+                    <p>Price: ₹25</p>
+                    <button class="add" data-name="Punugulu" data-price="25">Add to Cart</button>
                 </div>
-                <p>Choose your favourite</p>
-            </div>
-            <div class="food-list">
-                <div class="food-card">
-                    <h3>Veg Fried Rice</h3>
-                    <p>Simple and delicious</p>
-                    <div class="food-bottom">
-                        <strong>₹80</strong>
-                        <button onclick="addToCart('Veg Fried Rice', 80)">Add +</button>
-                    </div>
+                <div class="food">
+                    <h3>Egg dosa</h3>
+                    <p>Price: ₹50</p>
+                    <button class="add" data-name="Egg dosa" data-price="50">Add to Cart</button>
                 </div>
-                <div class="food-card">
-                    <h3>Chicken Biryani</h3>
-                    <p>All time favourite</p>
-                    <div class="food-bottom">
-                        <strong>₹150</strong>
-                        <button onclick="addToCart('Chicken Biryani', 150)">Add +</button>
-                    </div>
+                <div class="food">
+                    <h3>Idly</h3>
+                    <p>Price: ₹25</p>
+                    <button class="add" data-name="Idly" data-price="25">Add to Cart</button>
                 </div>
-                <div class="food-card">
-                    <h3>Masala Dosa</h3>
-                    <p>Crispy and tasty</p>
-                    <div class="food-bottom">
-                        <strong>₹60</strong>
-                        <button onclick="addToCart('Masala Dosa', 60)">Add +</button>
-                    </div>
+                <div class="food">
+                    <h3>Mysore bonda</h3>
+                    <p>Price: ₹25</p>
+                    <button class="add" data-name="Mysore bonda" data-price="25">Add to Cart</button>
                 </div>
-                <div class="food-card">
-                    <h3>Gobi Manchuria</h3>
-                    <p>A quick tasty bite</p>
-                    <div class="food-bottom">
-                        <strong>₹50</strong>
-                        <button onclick="addToCart('Gobi Manchuria', 50)">Add +</button>
-                    </div>
-                </div>
-                <div class="food-card">
-                    <h3>Fresh Juice</h3>
-                    <p>Cool and refreshing</p>
-                    <div class="food-bottom">
-                        <strong>₹40</strong>
-                        <button onclick="addToCart('Fresh Juice', 40)">Add +</button>
-                    </div>
+                <div class="food">
+                    <h3>Puri</h3>
+                    <p>Price: ₹30</p>
+                    <button class="add" data-name="Puri" data-price="30">Add to Cart</button>
                 </div>
             </div>
         </section>
-        <section id="cart" class="cart-section">
-            <p class="small-heading">YOUR SELECTION</p>
-            <h2>Shopping Cart</h2>
-
+        <section id="cart" data-aos="fade-up">
+            <h2>My Cart</h2>
             <div id="cart-items">
-                <p class="empty-cart">
-                    Your cart is empty. Add something tasty!
-                </p>
+                <p>Your cart is empty.</p>
             </div>
-            <div class="bill-row">
-                <span>Food Total</span>
-                <strong id="total">₹0</strong>
+            <div class="bill">
+                <p>Food Total: <span id="total">₹0</span></p>
+                <p>Discount (5%): <span id="discount">₹0</span></p>
+                <p>GST (5%): <span id="gst">₹0</span></p>
+                <h3>Final Bill: <span id="finalTotal">₹0</span></h3>
             </div>
-            <div class="bill-row">
-                <span>Discount (10%)</span>
-                <strong id="discount">₹0</strong>
-            </div>
-            <div class="bill-row">
-                <span>GST (5%)</span>
-                <strong id="gst">₹0</strong>
-            </div>
-            <div class="bill-row final-bill">
-                <span>Final Bill</span>
-                <strong id="finalTotal">₹0</strong>
-            </div>
-            <p id="customer"></p>
-            <button class="order-button" onclick="placeOrder()">
-                Place Order
-            </button>
+            <p id>"customer"></p>
+            <button id="order">Place Order</button>
         </section>
     </main>
     <footer>
-        <p>Our RGUKT Students Canteen</p>
+        <p>RGUKT Student Canteen</p>
     </footer>
 </body>
+
 </html>
